@@ -1,10 +1,10 @@
 /* 离线功能：有网时先拿最新的；网慢或没网时，用上次存下来的那一份 */
-const C = 'bank-card-guide-v1';
+const C = 'bank-card-guide-v2';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const WAIT = 2500; // 等网络最多 2.5 秒
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
