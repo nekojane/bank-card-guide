@@ -22,8 +22,8 @@
 <meta property="og:image" content="https://nekojane.github.io/bank-card-guide/icon-512.png">
 <meta property="og:url" content="https://nekojane.github.io/bank-card-guide/">
 <style>
-:root{--bg:#fff;--ink:#15171a;--sub:#59616a;--line:#dfe3e7;--soft:#f3f4f6;--hl:#fff0a6;--hi:#2c2600;--bad:#b3261e;--blue:#1763b6;--grey:#7f8993;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#121416;--ink:#f1f2f4;--sub:#aab1b9;--line:#2d3237;--soft:#1c2024;--hl:#453d0c;--hi:#fff1b0;--bad:#ffb4ab;--blue:#4a99f5;--grey:#6c757e;color-scheme:dark}}
+:root{--bg:#fff;--ink:#15171a;--sub:#59616a;--line:#dfe3e7;--soft:#f3f4f6;--hl:#fff0a6;--hi:#2c2600;--bad:#b3261e;--blue:#1763b6;--grey:#7f8993;--me:#eaf2fc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121416;--ink:#f1f2f4;--sub:#aab1b9;--line:#2d3237;--soft:#1c2024;--hl:#453d0c;--hi:#fff1b0;--bad:#ffb4ab;--blue:#4a99f5;--grey:#6c757e;--me:#16263b;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -43,7 +43,7 @@ header.in{padding-top:28px;padding-bottom:8px}
 header .lead{margin-top:10px;font-size:17px;max-width:46em}
 section{padding:14px 0 34px}
 /* 导航 */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav a{display:flex;align-items:center;justify-content:center;min-height:58px;text-decoration:none;font-weight:600;color:var(--sub);border-top:3px solid transparent;margin-top:-1px}
 nav a[aria-current=page]{color:var(--ink);border-top-color:var(--ink)}
 /* 按钮、筛选 */
@@ -170,6 +170,32 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
 .cmp .tip td{border-bottom:1px solid var(--line);padding-top:0}
 .cmp .has th,.cmp .has td{border-bottom:0}
 .no{color:var(--sub)}.nw{white-space:nowrap}
+/* 做方案 */
+.pcl{margin-top:16px}.pcl .txt{margin-left:10px}
+.pcs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.pcs button{flex:none;width:112px;padding:8px 6px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;line-height:1.35;opacity:.55}
+.pcs button[aria-pressed=true]{border-color:var(--ink);opacity:1}
+.pcs .th{display:grid;place-items:center;width:100%;height:58px;--H:58px;--rd:4px;--kf:10px;margin-bottom:6px}.pcs .fc .dr{font-size:0}
+.pcs b,.pt thead a{word-break:keep-all;overflow-wrap:anywhere}.pcs b{display:block;font-size:13.5px}.pcs small{display:block;font-size:12.5px;color:var(--sub)}
+.pw{overflow:auto;max-height:84vh;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.pt{--c0:104px;--cw:118px;--cl:76px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.5;min-width:calc(var(--c0) + var(--n)*var(--cw) + var(--cl))}
+.pt.yn{--cw:78px}
+.pt .c0{width:var(--c0)}.pt col.cl{width:var(--cl)}
+.pt th,.pt td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;background:var(--bg);overflow-wrap:anywhere}
+.pt .me{background:var(--me)}
+.pt thead th,.pt thead td{position:sticky;top:0;z-index:2;border-bottom:2px solid var(--ink);vertical-align:bottom;font-weight:700;line-height:1.35}
+.pt thead a{text-decoration:none;display:block}.pt thead small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+.pt thead .th{display:grid;justify-items:start;align-items:end;width:100%;height:52px;--H:52px;--rd:4px;--kf:10px;margin-bottom:6px}.pt thead .fc{margin:0}.pt thead .fc .dr{font-size:0}
+.pt tr>:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line);font-weight:700}
+.pt thead tr>:first-child{z-index:3}
+.pt tbody th small{display:none}
+.pt .grp th{background:var(--soft);color:var(--sub);padding:7px 9px;border-right:0}.pt .grp span{position:sticky;left:9px}
+.pt tr:last-child>*{border-bottom:0}
+.pt.yn td{text-align:center}.pt.yn td.cl{text-align:left}
+.dot{color:var(--blue);font-size:17px;line-height:1}
+.tg{display:inline-block;border-radius:5px;padding:0 5px;font-size:12.5px;font-weight:400;background:var(--soft);color:var(--sub)}.tg.hot{background:var(--hl);color:var(--hi)}
+.pbt{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.idea{background:var(--soft);border-radius:16px;padding:14px 16px;margin:20px 0 8px}.idea ol{margin:6px 0 8px;padding-left:1.3em}.idea li{margin:6px 0}
 /* 查词 */
 .dl{display:grid;gap:0;margin:0}
 .term{padding:13px 0;border-bottom:1px solid var(--line)}
@@ -223,6 +249,8 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
 }
 @media(max-width:759px){
  .hold{position:sticky;top:0;z-index:3;background:var(--soft);margin:0 -16px;padding:6px 16px 8px;border-radius:16px 16px 0 0}
+ .pt{--c0:86px;--cw:122px;--cl:0px;font-size:13.5px}.pt .cl{display:none}.pt.yn{--cw:70px}
+ .pt th,.pt td{padding:8px 7px}.pt tbody th small{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:2px}.pt .grp th small{display:none}
  .cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto!important;min-width:0}
  .cmp tbody th{font-size:18px;padding:20px 0 4px;border:0;position:static}
  .cmp td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:7px 0}
@@ -240,7 +268,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
   <p class="lead" id="lead"></p>
 </header>
 <nav aria-label="主菜单">
-  <a href="#cards">查卡</a><a href="#compare">比卡</a><a href="#terms">查词</a><a href="#quiz">考考我</a>
+  <a href="#cards">查卡</a><a href="#compare">比卡</a><a href="#plan">做方案</a><a href="#terms">查词</a><a href="#quiz">考考我</a>
 </nav>
 
 <main class="in">
@@ -300,6 +328,23 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
   <div class="wrap"><table class="cmp" id="cmp"></table></div>
   <p style="margin:18px 0 6px"><button class="go" id="copy">复制这张表</button></p>
   <p class="sub" id="copied" role="status">能粘到 Excel、Word 和 PPT 里。</p>
+</section>
+
+<section id="v-plan" hidden>
+  <h2>做新卡方案，先看同类卡</h2>
+  <p class="sub">选一类，同类的卡就排成一张表。建行的排在最前面。</p>
+  <div class="chips" id="pt" style="margin-top:8px"></div>
+  <p class="look" id="psay"></p>
+  <p class="sub pcl">点一下放进表里，再点一下拿掉。<button class="txt" data-pa="all">全放</button><button class="txt" data-pa="main">只放主要的</button></p>
+  <div class="pcs" id="pcs"></div>
+  <div class="seg" id="pseg" style="background:var(--soft);max-width:420px"><button data-pm="0">看具体内容</button><button data-pm="1">只看有没有</button></div>
+  <div class="pw" id="pw" tabindex="0" role="region" aria-label="同类卡对比表"><table class="pt" id="ptab"></table></div>
+  <p class="sub" style="margin-top:10px">“—”是官网没写这一项。灰字是已经结束，或者只给别的等级，不算“有”。“几张有”只数表里的卡：七成以上有，写“标配”；三成以下，写“少见”。活动快到期的，用之前先点官网再看一遍。</p>
+  <p class="pbt"><button class="go" data-pa="copy">复制这张表</button><button class="go alt" data-pa="copyx">复制，多留一列写新卡</button></p>
+  <p class="sub" id="pcopied" role="status">能粘到 PPT、Excel 和 Word 里，带来源和核对日期。</p>
+  <div class="idea" id="pidea"></div>
+  <details class="more" id="pmore"><summary id="pmores"></summary><ul class="ml" id="pmlist"></ul></details>
+  <p class="sub" style="margin-top:14px">这里只有七家银行的卡，光大、广发、中信这些还没收。</p>
 </section>
 
 <section id="v-terms" hidden>
@@ -806,7 +851,7 @@ const MORE=[
 ["交行","利群普卡","部分城市","银联","普卡","80 元；首年免，6 笔免次年","和利群金卡一样，店内双倍积分。",["卡面","https://creditcardapp.bankcomm.com/applynew/front/apply/imgShow.html?uuid=442495be-0fac-42e8-a8f0-ee9e1a3a4171",1.5871,[0.0075,0.0157,0.98,0.9724]],"https://creditcardapp.bankcomm.com/applynew/front/apply/online/cardInfo.html?cardId=59&cityId=57","利群信用卡普卡","#314078","#586896"],
 ["交行","重庆火锅卡","部分城市","银联","金卡","120 元；首年免，6 笔免次年","火锅主题卡面；每周五抢加油、餐饮半价券。",["卡面","https://creditcardapp.bankcomm.com/applynew/front/apply/imgShow.html?uuid=30676092-ac77-4a51-b476-19dcacb009ed",1.5942,[0,0.0086,1,0.9857]],"https://creditcardapp.bankcomm.com/applynew/front/apply/online/cardInfo.html?cardId=190&cityId=57","交通银行重庆火锅卡","#db5149","#b03a4a"],
 ["交行","绍兴曲水流觞卡","浙江","银联","金卡","120 元；首年免，6 笔免次年","浙江专属；每周五抢外卖、出行、美食、加油优惠。",["卡面","https://creditcardapp.bankcomm.com/applynew/front/apply/imgShow.html?uuid=ed13d24c-d85a-4bf5-8b23-224eabee9503",0.6302],"https://creditcardapp.bankcomm.com/applynew/front/apply/online/cardInfo.html?cardId=5000015&cityId=57","绍兴曲水流觞主题信用卡","#cbc6bd","#c0bab5"],
-["交行","清新福建文旅卡","福建","银联","普卡","80 元；首年免，6 笔免次年","福建专属的文旅主题卡。",["卡面","https://creditcardapp.bankcomm.com/applynew/front/apply/imgShow.html?uuid=695594ad-13a6-4bb9-bd86-c41460ccbcbf",1.5801],"https://creditcardapp.bankcomm.com/applynew/front/apply/online/cardInfo.html?cardId=5000020&cityId=57","清新福建文旅主题信用卡","#c5d7ca","#92aa79"],
+["交行","清新福建文旅卡","福建","银联","普卡","80 元；首年免，6 笔免次年","福建专属的文旅主题卡；新户达标有礼，每周五抢美食购物五折券。",["卡面","https://creditcardapp.bankcomm.com/applynew/front/apply/imgShow.html?uuid=695594ad-13a6-4bb9-bd86-c41460ccbcbf",1.5801],"https://creditcardapp.bankcomm.com/applynew/front/apply/online/cardInfo.html?cardId=5000020&cityId=57","清新福建文旅主题信用卡","#c5d7ca","#92aa79"],
 ["交行","宁旅主题卡","宁夏","银联","普卡","80 元；首年免，6 笔免次年","宁夏专属；每周五抢外卖、出行、美食、加油优惠。",["卡面","https://creditcardapp.bankcomm.com/applynew/front/apply/imgShow.html?uuid=4cf961af-f798-4ffa-b881-eabe1cdb3eb5",0.6322,0,-1],"https://creditcardapp.bankcomm.com/applynew/front/apply/online/cardInfo.html?cardId=5000011&cityId=57","宁旅主题信用卡","#332d28","#4f4e48"],
 ["交行","南开百年校庆卡","已停发","银联","普卡","80 元；首年免，6 笔免次年","南开大学百年校庆卡面。公告说 2026 年 9 月 19 日起停发。",["卡面","https://creditcardapp.bankcomm.com/applynew/front/apply/imgShow.html?uuid=41895628-89c9-4a9f-85ad-10371b4fc7a6",1.5925],"https://creditcardapp.bankcomm.com/applynew/front/apply/online/cardInfo.html?cardId=242&cityId=57","南开百年校庆主题卡","#baceda","#c5bbc3"],
 ["交行","苏州大学校庆卡","全国","银联","普卡","80 元；首年免，6 笔免次年","苏州大学 120 周年校庆卡面。",["卡面","https://creditcardapp.bankcomm.com/applynew/front/apply/imgShow.html?uuid=3ccfe31c-34e0-411e-9c16-74ab11e84478",1.5811],"https://creditcardapp.bankcomm.com/applynew/front/apply/online/cardInfo.html?cardId=250&cityId=57","苏州大学校庆主题卡","#5681b2","#7b7d55"],
@@ -971,6 +1016,12 @@ const Q=[
 ];
 
 SETS.forEach(s=>s[1]=s[1].map(i=>'card-'+i));
+const PLAN=[
+{"k":"student","n":"大学生卡","say":"表里的学生卡都不收年费。建行、农行都写明要有第二还款人。真正的差别在送什么：B 站会员、公仔，还是花钱就返钱。","r":[["","办卡"],["fee","年费"],["who","谁能办"],["lim","额度"],["gift","开卡礼",1],["till","活动到哪天"],["","平时花钱"],["cash","花钱返现",1],["club","视频会员",1],["toy","公仔、盲盒",1],["ride","外卖、打车",1],["study","学习、考证",1],["","出国"],["fxf","免换汇手续费",1],["fx","境外返现",1],["","安心"],["safe","出行保险",1],["save","存钱有利息",1],["","怎么看"],["up","优势"],["down","劣势"],["get","可以借鉴"]],"c":[["card-ccb-student","欢享学生版","银联金卡",0,1,{"till":"2026-12-31","fee":"不收","who":"大一下学期以上","lim":"先封存，第二还款人去网点签字后放开","cash":"每笔满 10 元，随机返 0.1～99 元，每月前 30 笔","safe":"飞机意外最高 100 万元","up":"每笔都可能返钱，天天用得上","down":"返多少看运气，没有开卡礼","get":"随机返，像抽奖，每笔都有盼头"}],["card-ccb-student","B 站学生版","银联金卡",1,1,{"till":"2026-12-31","fee":"不收","who":"大一下学期以上","lim":"先封存，第二还款人去网点签字后放开","gift":"报名后刷 6 笔，送大会员季卡，限 6.2 万份","club":"每月刷 3 笔、每笔满 10 元，送大会员月卡，全年 10 万份","safe":"飞机意外最高 100 万元","up":"月月有会员，每月都会想着刷","down":"限量，要抢","get":"用月卡养成每月刷卡的习惯"}],["card-ccb-student","RiCO 学生版","运通金卡",2,1,{"till":"2026-12-31","fee":"不收","who":"大一下学期以上","lim":"先封存，第二还款人去网点签字后放开","gift":"3 笔、每笔满 66 元，送抱枕毯","toy":"一个季度刷 3 笔、满 1,666 元送盲盒，限 2,000 名","safe":"飞机意外最高 100 万元","up":"潮玩卡面，按季度送盲盒","down":"盲盒只有 2,000 名","get":"按季度送东西，拉长用卡时间"}],["card-ccb-student","LINE 学生版","银联金卡",3,0,{"till":"2027-12-31","fee":"不收","who":"大一下学期以上","lim":"先封存，第二还款人去网点签字后放开","gift":"3 笔、每笔满 99 元，送公仔或靠枕","safe":"飞机意外最高 100 万元","up":"公仔可爱，活动写到 2027 年底","down":"拿完开卡礼，平时没有优惠","get":"活动期定得长，不用年年改"}],["card-ccb-student","JOY 学生版","银联金卡",4,0,{"fee":"不收","who":"大一下学期以上","lim":"先封存，第二还款人去网点签字后放开；最低还款 5%","fxf":"外币消费记人民币，不收","safe":"飞机意外最高 100 万元","up":"出国花钱记人民币，好还","down":"没写送什么","get":"先解决“还款方便”"}],["card-abc-student","大学生优卡","银联普卡、金卡",0,1,{"fee":"不收","who":"在读大学生；本科生是普卡，硕士、博士生是金卡","lim":"要书面确认第二还款来源","save":"一个季度日均存满 1,000 元，按活期给利息","up":"存进去的钱有利息，没坏处","down":"官网没写返现和礼品","get":"按学历分等级"}],[69,"星座卡校园版","银联＋Visa 普卡",0,1,{"till":"2026-09-30，已结束","fee":"不收","who":"大学生等年轻客群","fxf":"10 种外币直接记账，其他外币也不收","fx":"~随机返活动写到 2026-09-30，已结束","up":"一次两张，国内国外都能用","down":"返现活动 9 月底结束了","get":"十二星座卡面，自己挑"}]],"bor":[["境外返 1%，每月最多 200 元，不收年费","card-ccb-muse"],["乐园门票半价","card-icbc-changlong"],["博物院文创 9 折","card-ccb-museum"]],"m":[22,28,30,31,44,176]},
+{"k":"family","n":"家庭卡","say":"给家庭做的权益，主要是三种：陪老人看病、带孩子坐飞机、保全家的保险。没有一张卡三种都做。","r":[["","花多少、送什么"],["who","给谁"],["fee","年费"],["free","怎么免"],["sup","附属卡"],["gift","开卡礼",1],["till","活动到哪天"],["","老人"],["med","看病、体检",1],["old","买药、家政",1],["","孩子"],["kid","孩子专属",1],["edu","上学、兴趣班",1],["","全家"],["ins","保险",1],["ride","接送、代驾",1],["vip","机场贵宾厅",1],["play","酒店、度假",1],["shop","买菜、购物",1],["club","会员、红包",1],["fx","境外返现",1],["","怎么看"],["up","优势"],["down","劣势"],["get","可以借鉴"]],"c":[["card-ccb-family","家庭挚爱卡 臻享版","万事达白金",0,1,{"who":"家里有老人","till":"2026-12-31","fee":"580 元","free":"刷卡免不了，20 万积分抵","sup":"2 张免年费","gift":"登机箱等礼品 1 份，先到先得","med":"6 次专家预约加陪诊，本人和 2 位亲属合用","ins":"飞机意外最高 500 万元，晚点 4 小时赔 200 元","ride":"接送机场、高铁 2 次","shop":"抖音支付满 66 元随机减，每月 1 次","club":"花满 3 万元，送视频会员年卡","up":"陪诊能给老人用，看得见的好处","down":"年费刷多少都免不了","get":"一份权益，本人和亲属合着用"}],["card-ccb-family-cup","家庭挚爱卡 银联版","银联白金",0,1,{"who":"家里有老人，又开车","till":"2026-12-31；境外返现到 2027-04-30","fee":"580 元","free":"刷卡免不了，20 万积分抵","sup":"2 张免年费","gift":"3 笔、每笔满 99 元，送 5 万积分","med":"6 次专家预约加陪诊，本人和 2 位亲属合用","ins":"飞机意外最高 500 万元，晚点 4 小时赔 200 元","ride":"接送机场、高铁 2 次；代驾 4 次","fx":"1%，13 个地方 2%，每月最多 1,500 元","up":"陪诊之外，还有代驾和境外返现","down":"年费刷多少都免不了","get":"同一套权益出两张卡，各自再加一点"}],["card-abc-family","乐享家庭卡","银联白金",0,1,{"who":"一家人一起用","till":"2026-12-31，按季度更新","fee":"580 元","free":"首年免，刷 10 次免次年","sup":"300 元，刷 10 次免次年","shop":"云闪付满 30 元随机减，每天 1 次","fx":"1%，不封顶","up":"年费好免，返现不封顶","down":"名字叫家庭，没有专给老人孩子的权益","get":"每天都能减一点，用得勤"}],["card-cmb-diamond","钻石信用卡","银联钻石",0,1,{"who":"常带孩子出门","till":"2027-06-30","vip":"一年 60 次，能带 1 人（也扣 1 次）","fee":"3,600 元","free":"免不了","sup":"1,800 元，最多 2 张","med":"7,000 积分换 1 次体检，或健康管家 1 年","kid":"不满 12 岁，国内机票全免，一年 4 次；涂氟 2 次","ins":"飞机意外最高 1,500 万元，晚点 3 小时赔 600 元","play":"孩子满 12 岁后，住 2 晚付 1 晚；酒店贵宾价 6 晚","fx":"1%，每月最多 1,000 元","up":"孩子机票全免，一句话就能打动人","down":"年费 3,600 元；只能指定 1 个孩子","get":"权益跟着孩子的年龄换"}],["card-bcm-ruika","瑞卡","银联白金",0,1,{"who":"想给全家买保障","till":"新户礼到 2027-03-31","fee":"900 元","gift":"新户分 6 次领，共 360 元","med":"家庭医生不限次；得了重病，安排就医、住院、手术各 1 次","ins":"全家意外险 110 万元，家庭财产险 100 万元","club":"单月餐饮券最高 60 元，双月电影红包最高 90 元","up":"保险管全家，连房子都保","down":"保哪几位家人，页面没写","get":"把年费变成一份家庭保险"}],[224,"运通 Safari 白金","运通白金",0,1,{"who":"常带孩子坐飞机","fee":"1,800 元","free":"绑快捷支付，花满 20 万元免次年","sup":"不收","kid":"带孩子坐飞机，晚 2 小时最高赔 1,600 元；孩子意外险 100 万元","ins":"飞机意外最高 1,000 万元，晚 2 小时最高赔 800 元","ride":"月满 5,000 元，次月 66 元接送机 1 次，一年最多 6 次","play":"月满 5,000 元，次月 200、500、800 元换酒店，一年 2 次","up":"主打带孩子出行，方向很清楚","down":"接送和酒店都要先刷够，还要付一点钱","get":"大人孩子同行，赔得更多"}],["card-abc-elder","芳华时光卡","银联金卡",0,0,{"who":"50 岁及以上","till":"2026-12-31","fee":"160 元","free":"首年免，刷 5 次免次年","sup":"80 元，刷 5 次免次年","med":"指定药房、医院满 20 元减 5 元，每月 1 次","old":"1 元买 2 小时家政，每季度 1 次","shop":"大润发优鲜满 30 元减 5 元，每月 1 次","up":"买药、买菜、家政，都是老人常用的","down":"每样减得少，还限量","get":"1 元家政，新鲜又好懂"}],["card-boc-elder","岁悦长情卡","银联金卡",0,0,{"who":"上了年纪的人","till":"2026-12-31","fee":"200 元","free":"首年免，刷 5 笔免次年","gift":"付 1 笔满 50 元，送 100 元立减金","med":"陪诊、护理有优惠价","old":"线上买药三折起","ins":"意外、晚点、行李、盗刷四样","ride":"滴滴减 3 元，每月 1 次","shop":"小米商城减 10～50 元，每月 1 次","up":"看病、买药、打车都照顾到","down":"陪诊只是优惠价，不免费","get":"找专门的公司合作，银行少花钱"}],[116,"漂亮升级妈妈卡","银联白金",0,0,{"who":"年轻妈妈","fee":"580 元","free":"首年免，刷 10 次免次年","kid":"积分换母婴用品打 8 折","shop":"美团外卖 1,000 积分抵 1 元","up":"给年轻妈妈，人群很准","down":"要先攒积分，见效慢","get":"给一类人单开一个积分专区"}]],"bor":[["乐园门票半价","card-icbc-changlong"],["提前 1 小时进环球影城，可带 1 个孩子","card-icbc-universal"],["1 元洗车，每月 1 次","card-abc-car2"]],"m":[23,159,161]},
+{"k":"car","n":"车主卡","say":"加油和洗车是标配。差别在三处：年费免不免得掉，要不要抢，每月封顶多少。","r":[["","花多少、送什么"],["fee","年费"],["free","怎么免"],["gift","开卡礼",1],["till","活动到哪天"],["","养车"],["oil","加油、充电",1],["wash","洗车、保养",1],["park","停车",1],["sos","道路救援",1],["ins","买车险",1],["","出门"],["safe","出行保险",1],["drv","代驾",1],["rent","租车",1],["vip","机场贵宾厅",1],["fx","境外返现",1],["kin","照顾孩子、老人",1],["","怎么看"],["up","优势"],["down","劣势"],["get","可以借鉴"]],"c":[["card-ccb-car","汽车卡 银联版","银联金卡",0,1,{"till":"野营车已结束；洗车、救援没写期限","fee":"200 元","free":"刷卡免不了，8 万专项积分抵","gift":"~送野营车，2026-11-30 已结束","wash":"每周 1 次减 15 元，上季度满 2,000 元或 6 笔才有","sos":"一年 6 次，15 公里内免费拖车","safe":"飞机意外最高 100 万元","up":"每周都能洗，用得勤","down":"没有加油、充电优惠","get":"这季度刷够，下季度自动有，不用抢"}],["card-ccb-caramex","汽车卡 运通版","运通白金",0,1,{"till":"2026-12-31","fee":"580 元","free":"刷卡免不了，20 万积分抵","gift":"90 天内刷 3 笔、满 666 元，送旅行箱，限 1 万名","oil":"充电 5 折，一次最多省 10 元，每月最多 4 次","wash":"每半年 1 次免费精洗","safe":"飞机意外最高 500 万元","drv":"一年 3 次，30 公里内免费","rent":"境外租车有折扣（运通给的）","fx":"1%，每月最多 300 元，要报名","up":"代驾、充电、境外返现都有","down":"年费免不了，也没有道路救援","get":"办了购车分期的，再送 10 万积分"}],["card-icbc-aicheplus","爱车Plus","银联金卡、白金",0,1,{"till":"2026-12-31","fee":"金卡 200 元，白金 2,000 元","free":"免不了","gift":"拉杆箱、128 元立减金等，选 1 件","oil":"周末返 20%，每月最多 40 元，白金 150 元；充电满 15 减 5","wash":"周末返 20%，和加油合着算封顶","park":"周末返 20%，和加油合着算封顶","rent":"周末返 20%，和加油合着算封顶","vip":"白金卡才有，看消费等级，一年 2 次起","up":"一条 20% 管好几样，好记","down":"只有周末返，每月总额返完为止","get":"只定一条规则，讲得清楚"}],["card-icbc-aiche","爱车卡","银联简约白金",0,0,{"till":"2026-12-31","fee":"1,000 元","free":"刷 5 笔，或花满 5,000 元","gift":"拉杆箱、128 元立减金等，选 1 件","oil":"周末返 10%，每月最多 20 元；充电满 15 减 5","wash":"周末返 10%，和加油合着算封顶","park":"周末返 10%，和加油合着算封顶","up":"刷 5 笔就免年费","down":"一个月最多返 20 元","get":"同一个系列分三档：返 5%、10%、20%"}],["card-icbc-aiche","爱车E卡","银联金卡",1,0,{"till":"2026-12-31","fee":"10 年不收","free":"不用免","gift":"拉杆箱、128 元立减金等，选 1 件","oil":"周末加油返 5%，每月最多 20 元；充电满 15 减 5","up":"10 年不收年费","down":"周末返现只算加油","get":"先用不收年费的卡把人留住"}],["card-abc-car2","车主卡 畅享版","银联金卡",2,1,{"till":"2026-12-31","fee":"160 元","free":"免不了，激活后就收","gift":"首刷二选一：100 元加油券，或 4 张 25 元充电券","oil":"月满 888 元领券：加油满 200 减 20，或充电满 30 减 20","wash":"每月 1 次 1 元洗，最多省 40 元","park":"每月 1 次 5 折，最多省 5 元","sos":"一年 6 次","drv":"每季度 1 次 1 元，最多省 80 元","up":"项目最全，1 元的价格吸引人","down":"洗车、代驾、停车每天限量，要抢","get":"用 1 元代替免费，好记，也好控制人数"}],["card-abc-car2","车主卡 尊享版","银联白金",0,0,{"till":"2026-12-31","fee":"580 元","free":"首年免，花满 3 万元免次年","wash":"每月 1 次 1 元洗，最多省 40 元","park":"每月 1 次 5 折，最多省 5 元","sos":"一年 6 次","drv":"每季度 1 次 1 元，最多省 80 元","up":"花满 3 万元就免年费","down":"没有加油、充电券","get":"权益差不多，用年费分开两种客人"}],["card-abc-car","车主卡 畅行版","万事达白金",0,1,{"till":"2026-12-31","fee":"580 元","free":"首年免，刷 10 次免次年","wash":"月满 3,000 元，次月送 1 张洗车券","ins":"买 5,000 元以上车险，送 50 元","up":"年费好免，还管到买车险","down":"只给农行汽车分期的客户","get":"买车险时送钱，表里只有它有"}],["card-boc-car","爱驾汽车卡","银联金卡",0,1,{"till":"加油券到 2027-03-31，别的到 2026-12-31","fee":"100 元","free":"首年免，刷 5 笔免次年","gift":"付 1 笔满 50 元，送 100 元立减金","oil":"月满 3,000 元，次月领 30 元加油或充电券，最多 3 次","safe":"意外、晚点、行李、盗刷四样","up":"年费低，规则简单","down":"养车只有油电券一样","get":"达标才发、限 3 次，成本算得清"}],["card-bcm-car","车主卡 白金","银联、运通白金",0,0,{"till":"新客礼到 2026-12-31","fee":"1,000 元","gift":"激活送 100 元，再每月刷 3 笔送 100 元，一年最多 1,200 元","oil":"~只写积分能换红包，一年最多 900 元，没写加油能不能用","wash":"9,400 车主积分换 27 元洗车红包","safe":"晚点单次最高赔 1,000 元","drv":"一年 6 次，每次 50 公里内","vip":"境外 3 次，国内 3 次","up":"代驾次数最多，还有贵宾厅","down":"年费 1,000 元，没写能免","get":"新客礼拆成 12 个月发，人不容易走"}],["card-bcm-car","车主卡 金卡","银联金卡",2,1,{"fee":"120 元","free":"首年免，刷 6 次免次年","gift":"新户达标有礼，没写是什么","oil":"每周五抢加油充电五折券","wash":"9,400 车主积分换 27 元洗车红包","up":"年费好免，积分一年最多换 600 元红包","down":"五折券要抢","get":"给车主单独设一种积分"}],["card-pingan-car","好车主 白金","银联白金",0,0,{"fee":"600 元","free":"首年要交，花满 12 万元免次年","oil":"网上消费攒 1%，每月最多 60 元，加油打 8 折","wash":"途虎养车券包 1,100 元","safe":"晚 2 小时最高赔 800 元；飞机意外最高 1,000 万元","drv":"高德代驾券包 200 元","rent":"一嗨租车券包 200 元","up":"保险给得足","down":"花满 12 万元才免年费","get":"券包找合作公司出，面值看着大"}],["card-pingan-car","好车主 金卡","银联金卡",1,1,{"fee":"300 元","free":"首年要交，花满 3 万元免次年","oil":"网上消费攒 1%，每月最多 40 元，加油打 8 折","wash":"途虎养车券包 1,100 元","safe":"晚 2 小时赔 200 元；出行意外最高 100 万元","drv":"高德代驾券包 200 元","rent":"一嗨租车券包 200 元","up":"平时网购也能攒油钱","down":"第一年就要交年费","get":"把平时花钱和加油连起来"}]],"bor":[["看病有人陪，一年 6 次","card-ccb-family"],["孩子机票全免，一年 4 次","card-cmb-diamond"],["花满 3 万元送视频会员年卡","card-ccb-family"]],"m":[25,34,38,58,73,239]},
+{"k":"travel","n":"文旅卡","say":"文旅卡分三种。和乐园、博物馆合作的，给门票、文创打折；一座城市出一张的，多半只有卡面，再加银行通用的券；和旅游网站合作的，给订单打折。","r":[["","花多少、送什么"],["fee","年费"],["free","怎么免"],["area","在哪能办"],["gift","开卡礼",1],["till","活动到哪天"],["","玩"],["tick","门票、入园",1],["shop","文创、购物",1],["hotel","酒店、会员",1],["trip","跟团、自助游",1],["act","抽奖、讲座",1],["","路上和吃"],["move","打车、火车、加油",1],["vip","机场贵宾厅",1],["food","餐饮",1],["safe","出行保险",1],["kin","照顾孩子、老人",1],["net","卡组织送的"],["","卡面"],["face","画的是什么"],["","怎么看"],["up","优势"],["down","劣势"],["get","可以借鉴"]],"c":[["card-ccb-museum","河南博物院卡","银联白金",0,1,{"act":"网点办文博沙龙，免费参加，每月 8 场","fee":"580 元","free":"刷 10 笔免当年","area":"全国网上能办","shop":"博物院文创 9 折","safe":"飞机意外最高 500 万元","face":"博物院大楼、莲鹤方壶","up":"年费好免，卡面有收藏味","down":"没有门票优惠，9 折也不多","get":"在银行网点办沙龙，把客人请进门"}],[1,"上海博物馆卡","银联白金、金卡",0,1,{"till":"2026-12-31","fee":"白金 580 元，金卡 160 元","free":"白金刷 10 笔，金卡刷 3 笔，免当年","area":"上海","gift":"新客送 100 元立减金，在上博指定商户用","shop":"上博文创 9 折，每月 1 次","safe":"飞机意外最高 500 万元，金卡 100 万元","face":"上海博物馆","up":"新客的 100 元只能在馆里花，钱留在合作方","down":"只有上海能办，没有门票优惠","get":"新客礼和合作方绑在一起"}],[4,"上海旅游卡","银联白金、金卡",0,0,{"till":"满减券 2025-10-31 已结束","fee":"白金 580 元，金卡 160 元","free":"白金刷 10 笔，金卡刷 3 笔，免当年","area":"上海","shop":"~云闪付满减券，2025-10-31 已结束","safe":"飞机意外最高 500 万元，金卡 100 万元","face":"东方明珠、摩天轮","up":"从 2010 年世博会用到现在，换过主题","down":"满减券结束后，没写新的","get":"老卡换主题：从旅游改成结婚消费"}],["card-icbc-changlong","长隆联名卡","多个牌子，白金、金卡",0,1,{"till":"餐饮、新客礼到 2026-12-31；门票没写期限","fee":"白金 2,000 元，金卡 100 或 200 元","free":"金卡刷 5 笔或满 5,000 元，白金满 20 万元","area":"全国","gift":"拉杆箱、128 元立减金等，选 1 件","tick":"每个乐园能买 1 张半价票","shop":"园里花钱：白金 85 折，金卡 9 折","hotel":"送长隆会员 2 年，白金能晚 2 小时退房","vip":"白金卡才有，看消费等级，一年 2 次起","net":"运通版：自助餐买一赠一；万事达版：万事有礼，花够了换礼","face":"长隆的动物和乐园","up":"门票直接半价，省得多","down":"只在广州、珠海长隆有用","get":"门票、吃喝、会员一起给"}],["card-icbc-universal","北京环球影城卡","运通、银联，白金、金卡",0,1,{"till":"抽门票到 2027-08-31，别的到 2026-12-31","act":"每月抽 160 张门票；花满 3,000 元抽两天一晚套餐","fee":"白金 2,000 元，金卡 100 元","free":"金卡刷 5 笔或满 5,000 元，白金满 20 万元","area":"全国","gift":"拉杆箱、128 元立减金等，选 1 件","tick":"提前最多 1 小时进园，每年 1 次","vip":"白金卡才有，看消费等级，一年 2 次起","net":"运通版：自助餐买一赠一，每月最多 2 次","kin":"提前进园可带 1 名 3～14 岁孩子","face":"环球影城","up":"提前进园，花钱也难买到","down":"门票靠抽，不一定有","get":"送“早进去”，比送钱便宜"}],["card-icbc-tuniu","途牛牛人卡","万事达、银联，白金、金卡",0,1,{"till":"新客礼到 2026-12-31","fee":"白金 2,000 元，金卡 100 或 200 元","free":"白金免首年，金卡免前 3 年；以后金卡刷 5 笔，白金满 20 万元","area":"全国","gift":"拉杆箱、128 元立减金等，选 1 件","trip":"跟团、自助、邮轮、自驾 98 折；送途牛会员 1 年","vip":"白金卡才有，看消费等级，一年 2 次起","net":"万事达版：万事有礼，花够了换礼","face":"途牛的卡通牛","up":"金卡头 3 年不收年费","down":"98 折很小，也不能和多数优惠一起用","get":"会员等级直接送"}],[52,"大美青海卡","银联白金、金卡",0,1,{"till":"加油券 2026-12-20 已结束，别的到 2026-12-31","fee":"白金 2,000 元，金卡 100 元","free":"金卡刷 5 笔或满 5,000 元，白金满 20 万元，免当年","area":"青海","gift":"工行统一的爱购新客礼","move":"高铁、地铁 5 折，公交 2 折；加油券 2026-12-20 已结束","net":"银联白金卡：酒店、餐厅预订礼遇","vip":"白金卡才有，看消费等级","face":"青海湖：归鸟、金沙、花田、祈愿","up":"自驾去青海，加油券很对路","down":"加油券只给青海发的卡，现在到期了","get":"先想游客怎么去，再定权益"}],[100,"名城系列","银联白金",0,1,{"fee":"580 元","free":"首年免，刷 10 次免次年","area":"全国，一城一款","net":"银联白金卡：贵宾厅、酒店、餐饮礼遇","face":"一座城市一款，例如湖州","up":"一个系列装下所有城市","down":"没有当地的专属优惠","get":"一套权益，换卡面就能进新城市"}],[182,"全国文旅卡","银联金卡",0,1,{"fee":"120 元","free":"首年免，刷 6 笔免次年","area":"全国","gift":"新户达标领 360 元旅游基金礼包","tick":"五折乐园红包，国内近千家景点能用；有文旅年卡","move":"打车、租车、骑车付款，积分抵 20%","food":"热门餐饮特惠，有五十多家中华老字号","face":"文旅大戏","up":"不靠一个景区，全国都能用","down":"红包怎么抢、每月几张，页面没写","get":"把“旅游基金”当新客礼的名字"}],[211,"宁旅主题卡","银联普卡",0,0,{"fee":"80 元","free":"首年免，刷 6 次免次年","area":"宁夏","gift":"新户达标有礼，没写是什么","move":"每周五抢出行、加油优惠","food":"每周五抢外卖、美食优惠","face":"宁夏风景","up":"年费低","down":"优惠和别的交行卡一样，没有当地特色","get":"小地方发卡，先借总行的通用权益"}],[209,"绍兴曲水流觞卡","银联金卡",0,0,{"fee":"120 元","free":"首年免，刷 6 次免次年","area":"浙江","gift":"绍兴的新户达标有礼，没写是什么","move":"每周五抢出行、加油优惠","food":"每周五抢外卖、美食优惠","face":"兰亭曲水流觞","up":"用一个典故做卡面，好讲故事","down":"优惠和别的交行卡一样","get":"一城一个典故"}],[210,"清新福建文旅卡","银联普卡",0,0,{"fee":"80 元","free":"首年免，刷 6 次免次年","area":"福建","gift":"新户达标有礼，没写是什么","food":"每周五抢美食、购物五折券","face":"福建风景","up":"年费低","down":"优惠和别的交行卡一样，没有福建特色","get":"只换卡面不够，要配当地的优惠"}],[170,"成都熊猫卡","银联，已停办",0,0,{"area":"2023-02-25 起停发","shop":"~近 1,000 家商户给折扣、礼品或积分","face":"大熊猫","up":"市政府牵头，商户找得多","down":"已经停办","get":"请当地政府出面，一次拉来一批商户"}]],"bor":[["孩子机票全免，一年 4 次","card-cmb-diamond"],["1 元代驾，每季度 1 次","card-abc-car2"],["在国外花钱返 1%，不封顶，不收年费","card-icbc-worldfendou"]],"m":[20,171,173,162,129,180,208,229,148]}
+];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WI={};W.forEach(w=>WI[w[0]]=w);
@@ -990,9 +1041,9 @@ const link=(t,u)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"
 let mem={}; try{mem=JSON.parse(localStorage.getItem('cardbook')||'{}')||{}}catch(e){}
 const arr=(x,f)=>Array.isArray(x)?x.filter(f):[];
 const S={b:'',n:'',f:'',u:'',star:1,q:'',tq:'',tg:-1,sp:30000,m:0,bn:0,set:0,all:0,aq:'',open:0,qm:'face',qs:'star',
- pick:arr(mem.pick,i=>CI[i]),wrong:arr(mem.wrong,i=>Q[i]),wc:arr(mem.wc,i=>CI[i]),done:arr(mem.done,i=>i>=0)};
+ pick:arr(mem.pick,i=>CI[i]),wrong:arr(mem.wrong,i=>Q[i]),wc:arr(mem.wc,i=>CI[i]),done:arr(mem.done,i=>i>=0),pk:'',pm:0,pc:{}};
 if(S.pick.length)S.set=mem.set===undefined?-1:mem.set;else S.pick=SETS[0][1].slice();
-const keep=()=>{try{localStorage.setItem('cardbook',JSON.stringify({wrong:S.wrong,pick:S.pick,set:S.set,wc:S.wc,done:S.done}))}catch(e){}};
+const keep=()=>{try{localStorage.setItem('cardbook',JSON.stringify({wrong:S.wrong,pick:S.pick,set:S.set,wc:S.wc,done:S.done,plan:{k:S.pk,c:Object.fromEntries(PLAN.filter(t=>S.pc[t.k].join()!==main(t).join()).map(t=>[t.k,S.pc[t.k]]))}}))}catch(e){}};
 const STAR=CARDS.filter(c=>c.star);
 
 /* 卡面：im=[版本名,网址,宽高比,裁切,转向,是不是合影]；底下先画一张，官网图片到了再盖上 */
@@ -1131,10 +1182,13 @@ async function copy(){
  const cs=picked(), rows=[['项目',...cs.map(c=>c.s)],...useRows().map(([k,n])=>[n,...cs.map(c=>val(c,k)||'官网没列')])];
  const txt=rows.map(r=>r.join('\t')).join('\n')+`\n来源：各银行官网，${CHECK} 核对`;
  const htm='<table border="1">'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+`</table><p>来源：各银行官网，${CHECK} 核对</p>`;
+ return clip(htm,txt,'#copied','复制好了，去 Excel、Word 或 PPT 里粘贴。');
+}
+async function clip(htm,txt,el,msg){
  let ok=false;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([htm],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);ok=true}catch(e){
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e2){}}
- $('#copied').textContent=ok?'复制好了，去 Excel、Word 或 PPT 里粘贴。':'这个浏览器不让自动复制。请长按表格，手动选中再复制。';
+ $(el).textContent=ok?msg:'这个浏览器不让自动复制。请长按表格，手动选中再复制。';
 }
 /* 查词 */
 const exs=w=>w[5]&&w[5].length?' '+w[5].map((u,n)=>link('出处'+(w[5].length>1?' '+(n+1):''),u)).join(' '):'';
@@ -1206,13 +1260,13 @@ function shut(){if($('#mask').hidden)return;$('#mask').hidden=true;if(from&&from
 let cur='cards';const pos={};
 addEventListener('scroll',()=>{pos[cur]=scrollY},{passive:true});
 function route(){
- let h=location.hash.slice(1)||'cards';const c=CI[h];
- if(!c&&!['cards','compare','terms','quiz'].includes(h))h='cards';
+ let h=location.hash.slice(1)||'cards';const c=CI[h];if(h.startsWith('plan-')){if(PI[h.slice(5)]){S.pk=h.slice(5);keep()}h='plan'}
+ if(!c&&!['cards','compare','plan','terms','quiz'].includes(h))h='cards';
  shut();cur=h;const v=c?'card':h;
- ['cards','card','compare','terms','quiz'].forEach(k=>$('#v-'+k).hidden=k!==v);
+ ['cards','card','compare','plan','terms','quiz'].forEach(k=>$('#v-'+k).hidden=k!==v);
  $('header').hidden=v!=='cards';
  $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(c?'cards':h);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- if(c)card(c); if(h==='compare'){bars();table()} if(h==='quiz'){if(!Z)start();else ask()}
+ if(c)card(c); if(h==='compare'){bars();table()} if(h==='plan')plan(); if(h==='quiz'){if(!Z)start();else ask()}
  document.title=c?c.s+' · 银行卡图鉴':'银行卡图鉴';
  scrollTo(0,h==='cards'?pos.cards||0:0);
 }
@@ -1271,6 +1325,62 @@ $('#from').innerHTML=[`卡的数字，都是 2026 年 12 月从银行官网读�
  '“门道”是根据公开数字做的分析，不是银行的说法。',
  '这是个人学习笔记，不是银行的文件。对外引用前，先点开来源再看一眼。'].map(x=>`<li>${x}</li>`).join('');
 history.scrollRestoration='manual';
+/* 做方案：一类卡一张对比表（数据在 PLAN） */
+const PI={};PLAN.forEach(t=>PI[t.k]=t);
+const pid=c=>c[1]+' '+c[2], main=t=>t.c.filter(c=>c[4]).map(pid), pm=mem.plan&&typeof mem.plan==='object'?mem.plan:{};
+S.pk=PI[pm.k]?pm.k:PLAN[0].k;S.pm=0;
+PLAN.forEach(t=>{const a=arr((pm.c||{})[t.k],n=>t.c.some(c=>pid(c)===n));S.pc[t.k]=a.length?a:main(t)});
+const isM=c=>typeof c[0]==='number', pbank=c=>isM(c)?MORE[c[0]][0]:CI[c[0]].f, purl=c=>isM(c)?MORE[c[0]][8]:CI[c[0]].src[0][1];
+const pface=c=>{if(!isM(c))return face(CI[c[0]],c[3]);const r=MORE[c[0]];return pic(r[7],r[10],r[11],r[0],r[1])};
+const yes=v=>!!v&&v[0]!=='~', onp=t=>t.c.filter(c=>S.pc[t.k].includes(pid(c)));
+/* 一张都没有时，先看没放进表的同类卡有没有 */
+const ptag=(n,z,a)=>!n&&a?`没放的有 ${a} 张`:z<4?'':!n?'没人做':n>=z*.7?'标配':n<=z*.3?'少见':'';
+/* 表格的内容：分组行 {g}，普通行 {n 名字, v 各格, c 几张有, t 标签}；m=1 只看有没有 */
+function grid(t,cs,m){const R=[];let g='';
+ t.r.forEach(r=>{if(!r[0]){g=r[1]==='怎么看'?'优势和劣势（比完后的判断，不是官网原话）':r[1];return}
+  if(m&&!r[2]&&r[0]!=='fee')return;if(g){R.push({g});g=''}
+  const v=cs.map(c=>c[5][r[0]]||''),n=v.filter(yes).length;R.push({n:r[1],v,c:r[2]?n:null,t:r[2]?ptag(n,cs.length,t.c.filter(c=>yes(c[5][r[0]])).length):''})});
+ return R}
+const pnw=s=>esc(s).replace(/\d{4}-\d\d-\d\d/g,'<span class="nw">$&</span>');
+function plan(){
+ const t=PI[S.pk],cs=onp(t),z=cs.length,m=S.pm,G=grid(t,cs,m);
+ $('#pt').innerHTML=PLAN.map(x=>`<button class="chip" data-pt="${x.k}" aria-pressed="${x===t}">${esc(x.n)}</button>`).join('');
+ $('#psay').textContent='先看结论：'+t.say;
+ $('#pcs').innerHTML=t.c.map((c,i)=>`<button data-pc="${i}" aria-pressed="${cs.includes(c)}"><span class="th">${pface(c)}</span><b>${esc(pbank(c))}<br>${esc(c[1])}</b><small>${esc(c[2])}</small></button>`).join('');
+ $$('#pseg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pm===m));
+ const T=$('#ptab');T.className='pt'+(m?' yn':'');T.style.setProperty('--n',z);
+ const me=i=>pbank(cs[i])==='建行'?' class="me"':'';
+ const cell=(x,o)=>m&&o.c!==null?yes(x)?'<span class="dot" role="img" aria-label="有">●</span>':'<span class="no" role="img" aria-label="没有">—</span>':!x?`<span class="no">${o.c===null?'没写':'—'}</span>`:x[0]==='~'?`<span class="no">${pnw(x.slice(1))}</span>`:pnw(x);
+ const cnt=o=>o.c===null?'':`<span class="nw">${o.c} 张</span>${o.t?` <span class="tg${/少见|没人做/.test(o.t)?' hot':''}">${o.t}</span>`:''}`;
+ T.innerHTML=z?`<colgroup><col class="c0">${'<col>'.repeat(z)}<col class="cl"></colgroup><thead><tr><td></td>${cs.map((c,i)=>`<th scope="col"${me(i)}><a href="${isM(c)?esc(purl(c))+'" target="_blank" rel="noopener noreferrer':'#'+c[0]}"><span class="th">${pface(c)}</span>${esc(pbank(c))}<br>${esc(c[1])}<small>${esc(c[2])}</small></a></th>`).join('')}<th scope="col" class="cl">几张有</th></tr></thead><tbody>`+
+  G.map(o=>o.g?`<tr class="grp"><th colspan="${z+2}" scope="colgroup"><span>${esc(o.g)}</span></th></tr>`:`<tr><th scope="row">${esc(o.n)}${o.c===null?'':`<small>${cnt(o)}</small>`}</th>${o.v.map((x,i)=>`<td${me(i)}>${cell(x,o)}</td>`).join('')}<td class="cl">${cnt(o)}</td></tr>`).join('')+
+  `<tr><th scope="row">来源</th>${cs.map((c,i)=>`<td${me(i)}>${link('官网',purl(c))}</td>`).join('')}<td class="cl"></td></tr></tbody>`:'<tbody><tr><td>点上面的卡，放进表里。</td></tr></tbody>';
+ const A=grid(t,cs,0).filter(o=>o.c>=0&&o.c!==null),none=A.filter(o=>o.t==='没人做').map(o=>o.n),few=A.filter(o=>o.t==='少见').map(o=>`${o.n}（${cs.filter((c,i)=>yes(o.v[i])).map(c=>pbank(c)+c[1]).join('、')}）`);
+ $('#pidea').hidden=z<4;
+ $('#pidea').innerHTML=`<h3>想创新，先看这三处</h3><ol><li><b>一张都没做的：</b>${none.length?esc(none.join('；')):'没有，每一项都有卡在做'}。</li><li><b>只有少数卡做的：</b>${few.length?esc(few.join('；')):'没有'}。</li><li><b>别类卡上的好点子：</b>${t.bor.map(b=>`${esc(b[0])}（<a href="#${b[1]}">${esc(CI[b[1]].s)}</a>）`).join('；')}。</li></ol><p class="sub">没人做，可能是机会，也可能是太贵。先算一年有几个人会用、要花多少钱。</p>`;
+ $('#pmores').textContent=`这类卡还有 ${t.m.length} 张，各记了一句话`;$('#pmlist').innerHTML=t.m.map(i=>mrow(MORE[i])).join('');
+}
+function pcopy(x){
+ const t=PI[S.pk],cs=onp(t),m=S.pm,G=grid(t,cs,m),B='border:1px solid #c9ced4;padding:4px 6px;vertical-align:top;text-align:left;font-size:12px;',H='background:#e9ecef;font-weight:bold;',N='background:#fff6d6;';
+ if(!cs.length)return;
+ const bg=c=>pbank(c)==='建行'?'background:#e3eefb;':'', td=(s,st='',at='')=>`<td${at} style="${B}${st}">${s}</td>`;
+ const val1=(v,o)=>m&&o.c!==null?yes(v)?'●':'—':!v?o.c===null?'没写':'—':v.replace(/^~/,''), cnt=o=>o.c===null?'':(o.c+' 张 '+o.t).trim();
+ const name=c=>pbank(c)+' '+c[1], head=`${t.n}市场扫描`, foot=`来源：七家银行官网，${CHECK} 核对。“—”是官网没写这一项。`;
+ const txt=[head,['项目',...(x?['我们的新卡']:[]),...cs.map(c=>name(c)+' '+c[2]),'几张有'].join('\t'),...G.map(o=>o.g?o.g:[o.n,...(x?['']:[]),...o.v.map(v=>val1(v,o)),cnt(o)].join('\t')),['来源',...(x?['']:[]),...cs.map(purl),''].join('\t'),foot].join('\n');
+ const htm=`<p><b>${esc(head)}</b></p><table style="border-collapse:collapse"><tr>${td('项目',H)}${x?td('我们的新卡',N+'font-weight:bold;'):''}${cs.map(c=>td(`<b>${esc(name(c))}</b><br>${esc(c[2])}`,bg(c)||'background:#e9ecef;')).join('')}${td('几张有',H)}</tr>`+
+  G.map(o=>o.g?`<tr>${td(`<b>${esc(o.g)}</b>`,'background:#f3f4f6;',` colspan="${cs.length+2+(x?1:0)}"`)}</tr>`:`<tr>${td(`<b>${esc(o.n)}</b>`)}${x?td('',N):''}${o.v.map((v,i)=>td(esc(val1(v,o)),bg(cs[i])+(yes(v)?'':'color:#7a828b;'))).join('')}${td(esc(cnt(o)),/少见|没人做/.test(o.t)?'color:#a15c00;':'')}</tr>`).join('')+
+  `<tr>${td('<b>来源</b>')}${x?td('',N):''}${cs.map(c=>td(`<a href="${esc(purl(c))}">官网</a>`,bg(c))).join('')}${td('')}</tr></table><p>${foot}</p>`;
+ clip(htm,txt,'#pcopied','复制好了，去 PPT、Excel 或 Word 里粘贴。');
+}
+$('#v-plan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,t=PI[S.pk];
+ const re=()=>{keep();const l=$('#pcs').scrollLeft,w=$('#pw').scrollLeft,h=$('#pw').scrollTop;plan();$('#pcs').scrollLeft=l;$('#pw').scrollLeft=w;$('#pw').scrollTop=h};
+ if(d.pt)location.hash='plan-'+d.pt;
+ else if(d.pc!==undefined){const k=pid(t.c[+d.pc]),a=S.pc[t.k];S.pc[t.k]=a.includes(k)?a.filter(x=>x!==k):[...a,k];re();$(`#pcs [data-pc="${d.pc}"]`).focus()}
+ else if(d.pm!==undefined){S.pm=+d.pm;re()}
+ else if(d.pa==='all'){S.pc[t.k]=t.c.map(pid);re()}
+ else if(d.pa==='main'){S.pc[t.k]=main(t);re()}
+ else if(d.pa==='copy'||d.pa==='copyx')pcopy(d.pa==='copyx');
+});
 path();list();dates();terms();route();
 if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('#desk').hidden=true;
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
